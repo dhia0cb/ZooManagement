@@ -1,7 +1,14 @@
+package org.example.main1;
+
+
+
+import model.Animal;
+import model.Zoo;
+
 public class ZooManagement {
     public static void main(String[] args) {
 
-        Zoo myZoo = new Zoo("My Zoo", "Tunis", 5); // smaller for testing full zoo
+        Zoo myZoo = new Zoo("My model.Zoo", "Tunis", 5); // smaller for testing full zoo
 
         // Create animals
         Animal lion = new Animal("Feline", "Lion", 8, true);
@@ -42,11 +49,12 @@ public class ZooManagement {
         System.out.println("Is zoo full? " + myZoo.isZooFull());
 
         // Compare two zoos (Instruction 16)
-        Zoo zoo2 = new Zoo("Zoo 2", "Sfax", 5);
+        Zoo zoo2 = new Zoo("model.Zoo 2", "Sfax", 5);
         zoo2.addAnimal(new Animal("Elephantidae", "Elephant", 10, true));
         zoo2.addAnimal(new Animal("Feline", "Cheetah", 6, true));
 
-        Zoo biggerZoo = Zoo.comparerZoo(myZoo, zoo2);
-        System.out.println("Zoo with more animals: " + biggerZoo.getName());
+        Zoo biggerZoo =
+                Zoo.comparerZoo(myZoo, zoo2);
+        System.out.println("model.Zoo with more animals: " + biggerZoo.getName());
     }
 }

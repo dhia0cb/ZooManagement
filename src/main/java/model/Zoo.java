@@ -1,38 +1,47 @@
-public class Zoo {
-    private static final int MAX_CAGES = 25; // Instruction 14: constant
+package model;
+
+public class
+Zoo {
+    private static final int MAX_CAGES = 25;
     private Animal[] animals;
     private String name;
     private String city;
     private int nbrCages;
-    private int animalCount = 0; // counter for added animals
+    private int animalCount = 0;
 
     // Constructor
     public Zoo(String name, String city, int nbrCages) {
-        if (nbrCages > MAX_CAGES) {
-            this.nbrCages = MAX_CAGES;
-        } else {
-            this.nbrCages = nbrCages;
-        }
-        animals = new Animal[this.nbrCages];
-        this.name = name;
+        setName(name); // validate name
         this.city = city;
+        this.nbrCages = Math.min(nbrCages, MAX_CAGES);
+        animals = new Animal[this.nbrCages];
     }
 
-    // Display zoo info
+    // Name setter with validation
+    public void setName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("model.Zoo name cannot be empty");
+        }
+        this.name = name;
+    }
+
+    public String getName() { return name; }
+    public int getNbrCages() { return nbrCages; }
+    public int getAnimalCount() { return animalCount; }
+
     public void displayZoo() {
-        System.out.println("Zoo name: " + name);
+        System.out.println("model.Zoo name: " + name);
         System.out.println("City: " + city);
         System.out.println("Number of cages: " + nbrCages);
     }
 
-    // Add an animal (Instruction 10 & 12)
     public boolean addAnimal(Animal animal) {
         if (isZooFull()) {
-            System.out.println("Zoo is full! Cannot add " + animal.getName());
+            System.out.println("model.Zoo is full! Cannot add " + animal.getName());
             return false;
         }
         if (searchAnimal(animal) != -1) {
-            System.out.println("Animal already exists: " + animal.getName());
+            System.out.println("model.Animal already exists: " + animal.getName());
             return false;
         }
         animals[animalCount] = animal;
@@ -40,7 +49,6 @@ public class Zoo {
         return true;
     }
 
-    // Display all animals (Instruction 11)
     public void displayAnimals() {
         if (animalCount == 0) {
             System.out.println("No animals in the zoo.");
@@ -52,7 +60,6 @@ public class Zoo {
         }
     }
 
-    // Search an animal by name (Instruction 11)
     public int searchAnimal(Animal animal) {
         for (int i = 0; i < animalCount; i++) {
             if (animals[i].getName().equals(animal.getName())) {
@@ -62,7 +69,6 @@ public class Zoo {
         return -1;
     }
 
-    // Remove an animal (Instruction 13)
     public boolean removeAnimal(Animal animal) {
         int index = searchAnimal(animal);
         if (index == -1) return false;
@@ -75,27 +81,16 @@ public class Zoo {
         return true;
     }
 
-    // Check if zoo is full (Instruction 15)
     public boolean isZooFull() {
         return animalCount >= nbrCages;
     }
 
-    // Compare two zoos (Instruction 16)
     public static Zoo comparerZoo(Zoo z1, Zoo z2) {
         return z1.animalCount >= z2.animalCount ? z1 : z2;
     }
 
-    // Getters
-    public int getAnimalCount() {
-        return animalCount;
-    }
-
-    public String getName() {
-        return name;
-    }
-
     @Override
     public String toString() {
-        return "Zoo{name='" + name + "', city='" + city + "', nbrCages=" + nbrCages + ", animalCount=" + animalCount + "}";
+        return "model.Zoo{name='" + name + "', city='" + city + "', nbrCages=" + nbrCages + ", animalCount=" + animalCount + "}";
     }
 }
